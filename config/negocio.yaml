@@ -1,0 +1,70 @@
+# Configuración del negocio.
+# Edite este archivo con los datos reales: el bot SOLO responde con lo que figura aquí.
+# Los precios se toman SIEMPRE de este catálogo (el modelo no puede inventarlos ni cambiarlos).
+
+nombre: "Café del Puerto"
+descripcion: >
+  Tostadería de café de especialidad. Vendemos café en grano y molido,
+  accesorios de preparación y kits de regalo. Envíos a todo el país.
+moneda: "ARS"            # Código ISO usado en Mercado Pago (ARS, MXN, CLP, COP, PEN, UYU, BRL)
+simbolo_moneda: "$"
+tono: "cálido, cercano y profesional; respuestas breves"
+idioma: "español"
+
+contacto:
+  whatsapp: "+54 9 11 0000-0000"
+  email: "hola@cafedelpuerto.example"
+  horario: "Lunes a sábado de 9 a 19 h"
+  direccion: "Av. Siempreviva 742, Buenos Aires"
+
+catalogo:
+  - id: "CAF-001"
+    nombre: "Café Colombia Huila 250 g"
+    descripcion: "Notas a caramelo y frutos rojos. Tueste medio. En grano o molido."
+    precio: 9500
+    stock: 40
+    opciones: ["en grano", "molido"]
+  - id: "CAF-002"
+    nombre: "Café Etiopía Yirgacheffe 250 g"
+    descripcion: "Floral y cítrico, tueste claro. Ideal para filtrados."
+    precio: 11800
+    stock: 25
+    opciones: ["en grano", "molido"]
+  - id: "CAF-003"
+    nombre: "Blend de la Casa 1 kg"
+    descripcion: "Brasil + Colombia. Chocolate y avellanas. Ideal espresso."
+    precio: 29900
+    stock: 15
+    opciones: ["en grano", "molido"]
+  - id: "ACC-001"
+    nombre: "Prensa francesa 600 ml"
+    descripcion: "Vidrio borosilicato y acero inoxidable."
+    precio: 24500
+    stock: 10
+  - id: "KIT-001"
+    nombre: "Kit Regalo Degustación"
+    descripcion: "3 cafés de 100 g + taza de cerámica + tarjeta personalizada."
+    precio: 32000
+    stock: 8
+
+envio:
+  costo: 3500
+  gratis_desde: 40000
+  demora: "48 a 72 h hábiles en CABA y GBA; 3 a 6 días hábiles en el interior"
+  retiro_en_local: true
+
+politicas:
+  - "Cambios y devoluciones dentro de los 10 días si el producto está cerrado."
+  - "El café se tuesta a pedido; los despachos salen dentro de las 24 h hábiles de acreditado el pago."
+  - "Facturamos A o B; pedir CUIT al momento de la compra."
+
+preguntas_frecuentes:
+  - pregunta: "¿Qué molienda me conviene?"
+    respuesta: "Fina para espresso, media para filtro/V60, gruesa para prensa francesa. Si no sabés, te lo mandamos en grano."
+  - pregunta: "¿Cuánto dura el café?"
+    respuesta: "Ideal consumirlo dentro de las 6 semanas desde el tueste. La bolsa tiene válvula y fecha de tueste."
+  - pregunta: "¿Hacen ventas mayoristas?"
+    respuesta: "Sí, para cafeterías y oficinas. Pedí el contacto comercial por email."
+
+# Minutos de validez del QR de pago antes de que la orden expire.
+pago_expira_minutos: 30

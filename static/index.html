@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat de ventas</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="chat">
+    <header class="chat__header">
+      <div>
+        <h1 id="biz-name">Chat de ventas</h1>
+        <p id="biz-desc" class="muted"></p>
+      </div>
+      <button id="reset" class="link" title="Nueva conversación">Nueva conversación</button>
+    </header>
+    <section id="messages" class="chat__messages" aria-live="polite"></section>
+    <form id="composer" class="chat__composer">
+      <input id="input" autocomplete="off" maxlength="2000" placeholder="Escribí tu consulta…" required>
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+  <script src="/static/chat.js"></script>
+</body>
+</html>
