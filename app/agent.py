@@ -161,6 +161,13 @@ class SalesAgent:
             except anthropic.APIConnectionError:
                 log.error("Sin conexión con la API de Claude")
                 return self._finish(conversation_id, new_msgs, FALLBACK_REPLY, attachments, persist=False)
+            except TypeError as e:
+                # El SDK lanza TypeError si no encuentra credenciales.
+                log.error(
+                    "No hay credenciales de Claude: configurá ANTHROPIC_API_KEY en .env "
+                    "o ejecutá `ant auth login` (%s)", e
+                )
+                return self._finish(conversation_id, new_msgs, FALLBACK_REPLY, attachments, persist=False)
 
             if response.stop_reason == "refusal":
                 reply = f"Solo puedo ayudarte con consultas y compras de {self.biz.nombre}."

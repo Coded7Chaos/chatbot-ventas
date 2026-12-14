@@ -102,3 +102,15 @@ def test_http_flow_with_mock_payment(db, business, sales, provider):
         st = http.get(f"/api/orders/{order_id}", params={"conversation_id": conv}).json()
         assert st["estado"] == "pagado"
         assert "Pago recibido" in st["mensaje"]
+
+
+def test_missing_credentials_returns_friendly_reply(db, business, sales):
+    class NoCreds(FakeClient):
+        def _create(self, **kwargs):
+            raise TypeError("Could not resolve authentication method.")
+
+    agent = make_agent(NoCreds([]), db, business, sales)
+    res = agent.chat("conv-z", "Hola")
+    assert "Disculpá" in res.reply
+    # Se guarda el mensaje del cliente, sin turnos incompletos
+    assert [m["role"] for m in db.get_messages("conv-z")] == ["user"]
